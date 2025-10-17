@@ -1,0 +1,48 @@
+#!/bin/bash
+
+# Initialize Git repo
+git init
+
+# Stage all files
+git add .
+
+# Initial commit
+git commit -m "Initial commit"
+
+# Create and switch to feature-login branch
+git branch feature-login
+git checkout feature-login
+
+# Simulate edit app.js (add comment as example)
+echo "// Login feature logic added" >> app.js
+
+# Stage and commit app.js changes
+git add app.js
+git commit -m "Add login feature logic"
+
+# Switch back to main branch
+git checkout main
+
+# Simulate edit style.css (add comment as example)
+echo "/* Updated styles */" >> style.css
+
+# Stage and commit style.css changes
+git add style.css
+git commit -m "Update styles"
+
+# Merge feature-login into main
+git merge feature-login || {
+  echo "Resolve merge conflicts, then stage and commit manually."
+}
+
+# Show diff (between working tree and index)
+git diff
+
+# Example undo unstaging and file change (commented out)
+# git reset HEAD app.js
+# git checkout -- app.js
+
+# Tag the latest commit as v1.0
+git tag v1.0
+
+echo "Git workflow executed. Remember to manually resolve any merge conflicts."
